@@ -203,7 +203,14 @@ struct page {
 	atomic_t _refcount;
 
 #ifdef CONFIG_MEMCG
+#ifdef __GENKSYMS__
+	union {
+		struct mem_cgroup *mem_cgroup;
+		struct obj_cgroup **obj_cgroups;
+	};
+#else
 	unsigned long memcg_data;
+#endif
 #endif
 
 	/*

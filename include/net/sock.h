@@ -1245,8 +1245,6 @@ struct proto {
 
 	int			(*backlog_rcv) (struct sock *sk,
 						struct sk_buff *skb);
-	bool			(*bpf_bypass_getsockopt)(int level,
-							 int optname);
 
 	void		(*release_cb)(struct sock *sk);
 
@@ -1313,6 +1311,10 @@ struct proto {
 	atomic_t		socks;
 #endif
 	int			(*diag_destroy)(struct sock *sk, int err);
+#ifndef __GENKSYMS__
+	bool			(*bpf_bypass_getsockopt)(int level,
+							 int optname);
+#endif
 } __randomize_layout;
 
 int proto_register(struct proto *prot, int alloc_slab);

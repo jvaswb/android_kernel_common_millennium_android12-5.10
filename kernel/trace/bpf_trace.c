@@ -16,9 +16,13 @@
 #include <linux/syscalls.h>
 #include <linux/error-injection.h>
 #include <linux/btf_ids.h>
+#ifndef __GENKSYMS__
 #include <linux/bpf_lsm.h>
+#endif
 
+#ifndef __GENKSYMS__
 #include <net/bpf_sk_storage.h>
+#endif
 
 #include <uapi/linux/bpf.h>
 #include <uapi/linux/btf.h>

@@ -14,7 +14,17 @@
  */
 
 struct irq_work {
+#ifdef __GENKSYMS__
+	union {
+		struct __call_single_node node;
+		struct {
+			struct llist_node llnode;
+			atomic_t flags;
+		};
+	};
+#else
 	struct __call_single_node node;
+#endif
 	void (*func)(struct irq_work *);
 };
 

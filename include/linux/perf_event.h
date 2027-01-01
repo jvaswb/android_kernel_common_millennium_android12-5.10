@@ -764,7 +764,6 @@ struct perf_event {
 #ifdef CONFIG_BPF_SYSCALL
 	perf_overflow_handler_t		orig_overflow_handler;
 	struct bpf_prog			*prog;
-	u64				bpf_cookie;
 #endif
 
 #ifdef CONFIG_EVENT_TRACING
@@ -783,6 +782,9 @@ struct perf_event {
 	void *security;
 #endif
 	struct list_head		sb_list;
+#if defined(CONFIG_BPF_SYSCALL) && !defined(__GENKSYMS__)
+	u64				bpf_cookie;
+#endif
 #endif /* CONFIG_PERF_EVENTS */
 };
 

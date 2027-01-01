@@ -127,16 +127,29 @@ struct bpf_prog_list {
 struct bpf_prog_array;
 
 struct cgroup_bpf {
+#ifdef __GENKSYMS__
 	/* array of effective progs in this cgroup */
-	struct bpf_prog_array __rcu *effective[MAX_CGROUP_BPF_ATTACH_TYPE];
+	struct bpf_prog_array __rcu *effective[__MAX_BPF_ATTACH_TYPE];
 
 	/* attached progs to this cgroup and attach flags
 	 * when flags == 0 or BPF_F_ALLOW_OVERRIDE the progs list will
 	 * have either zero or one element
 	 * when BPF_F_ALLOW_MULTI the list can have up to BPF_CGROUP_MAX_PROGS
 	 */
-	struct list_head progs[MAX_CGROUP_BPF_ATTACH_TYPE];
-	u32 flags[MAX_CGROUP_BPF_ATTACH_TYPE];
+	struct list_head progs[__MAX_BPF_ATTACH_TYPE];
+	u32 flags[__MAX_BPF_ATTACH_TYPE];
+#else
+	/* array of effective progs in this cgroup */
+	struct bpf_prog_array __rcu *effective[38];
+
+	/* attached progs to this cgroup and attach flags
+	 * when flags == 0 or BPF_F_ALLOW_OVERRIDE the progs list will
+	 * have either zero or one element
+	 * when BPF_F_ALLOW_MULTI the list can have up to BPF_CGROUP_MAX_PROGS
+	 */
+	struct list_head progs[38];
+	u32 flags[38];
+#endif
 
 	/* list of cgroup shared storages */
 	struct list_head storages;

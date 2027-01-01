@@ -760,7 +760,7 @@ struct sk_buff {
 			void		(*destructor)(struct sk_buff *skb);
 		};
 		struct list_head	tcp_tsorted_anchor;
-#ifdef CONFIG_NET_SOCK_MSG
+#if defined(CONFIG_NET_SOCK_MSG) && !defined(__GENKSYMS__)
 		unsigned long		_sk_redir;
 #endif
 	};

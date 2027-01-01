@@ -200,8 +200,12 @@ struct fib6_info {
 					fib6_destroying:1,
 					offload:1,
 					trap:1,
+#ifdef __GENKSYMS__
+					unused:2;
+#else
 					offload_failed:1,
 					unused:1;
+#endif
 
 	struct rcu_head			rcu;
 	struct nexthop			*nh;
