@@ -98,7 +98,10 @@ struct binder_lru_page {
  * struct binder_buffer objects used to track the user buffers
  */
 struct binder_alloc {
-	spinlock_t lock;
+	union {
+		spinlock_t lock;
+		struct mutex __kabi_pad_mutex;
+	};
 	struct vm_area_struct *vma;
 	struct mm_struct *vma_vm_mm;
 	unsigned long buffer;
